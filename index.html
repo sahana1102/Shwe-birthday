@@ -646,11 +646,28 @@
 
   /* ---------- Screen 1: envelope ---------- */
   var envelope = document.getElementById('envelope');
-  function openEnvelope(){
+  /*function openEnvelope(){
     if(envelope.classList.contains('open')) return;
     envelope.classList.add('open');
     setTimeout(function(){ goTo('balloons'); }, 750);
-  }
+  }*/
+  function openEnvelope(){
+    if(envelope.classList.contains('open')) return;
+
+    // Start background music on user tap (mobile compatible)
+    var bgMusic = document.getElementById("bgMusic");
+    bgMusic.volume = 0.4;
+
+    bgMusic.play().catch(function(err){
+        console.log("Music blocked:", err);
+    });
+
+    envelope.classList.add('open');
+
+    setTimeout(function(){
+        goTo('balloons');
+    }, 750);
+}
   envelope.addEventListener('click', openEnvelope);
   envelope.addEventListener('keydown', function(e){
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openEnvelope(); }
@@ -854,7 +871,7 @@
 
 })();
 // Background music
-const bgMusic = document.getElementById("bgMusic");
+/*const bgMusic = document.getElementById("bgMusic");
 
 function startMusic() {
     bgMusic.volume = 0.4; // Set volume (0.0 - 1.0)
@@ -867,7 +884,7 @@ function startMusic() {
 
 // Play music on first user interaction
 document.addEventListener("click", startMusic);
-document.addEventListener("touchstart", startMusic);
+document.addEventListener("touchstart", startMusic);*/
 </script>
 
 </body>
